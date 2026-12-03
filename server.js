@@ -19,9 +19,23 @@ app.get('/movies', (req,res) =>{
     res.json(movies);
 });
 
+app.post('/movies', (req,res) =>{
+    if(!req.body || !req.body.movie){
+        return res.status(400).json({error : `Error Occurred! Movie Title is Required!`});
+    }
+    const newMovie = {
+        id: movies.length + 1,
+        movie: req.body.movie,
+        watched: false
+    }
+    movies.push(newMovie);
+
+    return res.status(201).json({message: `Successfully Added ${req.body.movie} in the watchlist`});
+});
+
 app.get('/',(req, res) => {
     res.json({message : `API is running.\n`});
-})
+});
 
 
 app.listen(PORT,() =>{
