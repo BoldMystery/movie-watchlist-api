@@ -45,6 +45,16 @@ app.delete('/movies',(req,res) => {
     return res.status(201).json({message : `Successfully removed movie ${req.body.movie}`});
 });
 
+app.patch('/movies/:id',(req,res) => {
+    const FoundMovie = movies.find((m) => m.id === Number(req.params.id));
+
+    if(!FoundMovie){
+        return res.status(404).json({error : `Error Occurred! Could NOT find the ID.`});
+    }
+    FoundMovie.watched = !FoundMovie.watched;
+    return res.status(200).json({message : `Successfully Toggled ${FoundMovie.movie}`});
+});
+
 app.get('/',(req, res) => {
     res.json({message : `API is running.\n`});
 });
