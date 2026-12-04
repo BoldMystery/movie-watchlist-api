@@ -33,6 +33,18 @@ app.post('/movies', (req,res) =>{
     return res.status(201).json({message: `Successfully Added ${req.body.movie} in the watchlist`});
 });
 
+app.delete('/movies',(req,res) => {
+    if(!req.body || !req.body.movie){
+        return res.status(400).json({error : `Error Occurred! Movie Title is Required!`});
+    }
+    const movieIndex = movies.findIndex(m => m.movie === req.body.movie);
+    if(movieIndex == -1){
+        return res.status(400).json({error : `No movie named ${req.body.movie} found!`});
+    }
+    movies.splice(movieIndex,1);
+    return res.status(201).json({message : `Successfully removed movie ${req.body.movie}`});
+});
+
 app.get('/',(req, res) => {
     res.json({message : `API is running.\n`});
 });
