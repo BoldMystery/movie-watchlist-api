@@ -14,4 +14,4 @@ const Schema = new mongose.Schema(
 );
 
 const model = mongose.model('Movie',Schema);
-module.exports = { model};
+module.exports = model;

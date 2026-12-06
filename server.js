@@ -11,21 +11,16 @@ mongoose.connect(process.env.MONGO_URL).then(() => {
     console.log(`Error in connecting MongoDB. ${err.message} is the cause.`);
 });
 
-const movies = [{
-    id: 1,
-    movie: "Inception",
-    watched: false
-},
-{
-    id: 2,
-    movie: "Interstellar",
-    watched: true
-}];
 
 app.use(express.json());
 
-app.get('/movies', (req,res) =>{
-    res.json(movies);
+app.get('/movies', async (req,res) =>{
+    try{
+        const movies = await Movie.find();
+        res.json(movies);
+    }catch(err){
+        res.status(400).json({error : `There was a ${err.message} Problem!`});
+    }
 });
 
 app.post('/movies', (req,res) =>{
