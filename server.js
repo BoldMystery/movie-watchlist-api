@@ -23,18 +23,19 @@ app.get('/movies', async (req,res) =>{
     }
 });
 
-app.post('/movies', (req,res) =>{
+app.post('/movies', async (req,res) =>{
     if(!req.body || !req.body.movie){
         return res.status(400).json({error : `Error Occurred! Movie Title is Required!`});
     }
-    const newMovie = {
-        id: movies.length + 1,
-        movie: req.body.movie,
-        watched: false
+    try{
+        const MovieAdd = await Movie.create({
+            movie : req.body.movie
+        });
+        return res.json({message : `Successfully Added ${req.body.movie} movie!`});
+    }catch(err){
+        res.status(400).json({error : `There was an Error. ${err.message}`});
     }
-    movies.push(newMovie);
 
-    return res.status(201).json({message: `Successfully Added ${req.body.movie} in the watchlist`});
 });
 
 app.delete('/movies',(req,res) => {
