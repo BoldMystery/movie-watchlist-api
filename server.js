@@ -1,6 +1,15 @@
+require('dotenv').config();
+const mongoose = require('mongoose');
+const Movie = require('./models/Movies');
 const express = require('express');
 const app = express();
 const PORT = process.env.PORT || 5000;
+
+mongoose.connect(process.env.MONGO_URL).then(() => {
+    console.log(`MongoDB is connected to the server!`);
+}).catch((err) => {
+    console.log(`Error in connecting MongoDB. ${err.message} is the cause.`);
+});
 
 const movies = [{
     id: 1,
