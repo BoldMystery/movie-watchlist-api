@@ -51,14 +51,21 @@ app.delete('/movies/:id', async (req,res) => {
     }
 });
 
-app.patch('/movies/:id',(req,res) => {
-    const FoundMovie = movies.find((m) => m.id === Number(req.params.id));
+app.patch('/movies/:id', async (req,res) => {
+    try{
+        const FoundMovie = await Movie.findById(req.params.id);
 
-    if(!FoundMovie){
-        return res.status(404).json({error : `Error Occurred! Could NOT find the ID.`});
+        if(!FoundMovie){
+            return res.status(404).json({error : `Error Occurred! Could NOT find the ID.`});
+        }
+
+        FoundMovie.watched = !FoundMovie.watched;
+        await FoundMovie.save();
+        return res.status(200).json({message : `Successfully Toggled ${FoundMovie.movie}`});
+    }catch (err){
+        return res.status(401).json({error: `There was an Error ${err.message}.`});
     }
-    FoundMovie.watched = !FoundMovie.watched;
-    return res.status(200).json({message : `Successfully Toggled ${FoundMovie.movie}`});
+
 });
 
 app.get('/',(req, res) => {
