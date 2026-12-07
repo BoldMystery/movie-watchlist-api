@@ -38,16 +38,17 @@ app.post('/movies', async (req,res) =>{
 
 });
 
-app.delete('/movies',(req,res) => {
-    if(!req.body || !req.body.movie){
-        return res.status(400).json({error : `Error Occurred! Movie Title is Required!`});
+app.delete('/movies/:id', async (req,res) => {
+    
+    try{
+        const MovieDel = await Movie.findByIdAndDelete(req.params.id);
+        if(!MovieDel){
+            return res.status(500).json({error : `Error Occurred! Movie NOT Found.`});
+        }
+        return res.json({message : `Successfully Deleted ${MovieDel.movie} from the DataBase.`});
+    }catch(err){
+        return res.status(500).json({error : `There was an error ${err.message}.`});
     }
-    const movieIndex = movies.findIndex(m => m.movie === req.body.movie);
-    if(movieIndex == -1){
-        return res.status(400).json({error : `No movie named ${req.body.movie} found!`});
-    }
-    movies.splice(movieIndex,1);
-    return res.status(201).json({message : `Successfully removed movie ${req.body.movie}`});
 });
 
 app.patch('/movies/:id',(req,res) => {
