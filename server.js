@@ -4,6 +4,9 @@ const Movie = require('./models/Movies');
 const express = require('express');
 const app = express();
 const PORT = process.env.PORT || 5000;
+const logger = require('./middleware/Logger');
+
+app.use(logger);
 
 mongoose.connect(process.env.MONGO_URL).then(() => {
     console.log(`MongoDB is connected to the server!`);
