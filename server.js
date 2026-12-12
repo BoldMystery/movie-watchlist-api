@@ -16,6 +16,7 @@ mongoose.connect(process.env.MONGO_URL).then(() => {
 
 app.use(express.json());
 app.use('/movies', require('./routes/routes'));
+app.use('/auth',require('./routes/UserRoutes'));
 
 app.get('/',(req, res) => {
     res.json({message : `API is running.\n`});
