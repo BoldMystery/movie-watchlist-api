@@ -9,7 +9,12 @@ const Schema = new mongose.Schema(
         watched : {
             type : Boolean,
             default : false
-        } 
+        },
+        user : {
+            type : mongose.Schema.ObjectId,
+            ref : 'User',
+            required : true
+        }
     }
 );
 
