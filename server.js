@@ -1,11 +1,11 @@
 require('dotenv').config();
 const mongoose = require('mongoose');
-const Movie = require('./models/Movies');
 const express = require('express');
 const app = express();
 const PORT = process.env.PORT || 5000;
 const logger = require('./middleware/Logger');
 const VerifyJWT = require('./middleware/verifyJWT');
+
 
 app.use(logger);
 
@@ -16,7 +16,6 @@ mongoose.connect(process.env.MONGO_URL).then(() => {
 });
 
 app.use(express.json());
-app.use('/movies', require('./routes/routes'));
 app.use('/auth',require('./routes/UserRoutes'));
 app.use('/movies', VerifyJWT, require('./routes/routes'));
 
