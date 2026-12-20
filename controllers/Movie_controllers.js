@@ -1,10 +1,11 @@
 const MoviesDB = require('../models/Movies');
 
-const getAllMovies = async (req,res) => {
+const getAllMovies = async (req,res,next) => {
     try{
         const movies = await MoviesDB.find({user : req.userid});
         return res.json(movies);
     }catch(err){
+        next(err);
        return res.status(500).json({error : `There was an error ${err.message}`});
     }
 };
